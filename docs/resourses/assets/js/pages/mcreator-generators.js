@@ -35,7 +35,7 @@
     const prefix = generator.i18n || 'generator.' + generator.id;
     const name = t(prefix + '.name');
     const href = AM.data.pageUrl('mcreator-generator.html', { id: generator.id });
-    const coverPath = generator.cover || 'assets/img/generators/fabric.webp';
+    const coverPath = generator.cover || ('assets/img/generators/' + generator.id + '/cover.webp');
     const loaderLabel = t('loaders.' + generator.loader);
     const versions = (generator.mcVersions || []).join(', ');
 

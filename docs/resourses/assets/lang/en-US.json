@@ -72,9 +72,7 @@
   "showcase.event.update": "Updated",
   "showcase.event.updateWithVersion": "Updated · {version}",
 
-  "mods.hero.eyebrow": "MC Mods",
   "mods.hero.title": "Mods.",
-  "mods.hero.sub": "Mining should be more than mining.",
   "mods.filter.label": "Filter by loader",
   "mods.count": "{count} mods",
   "mods.snapshotNote": "Modrinth counts are a static snapshot from {date}.",
@@ -113,9 +111,7 @@
   "mod.detail.prev": "Previous mod",
   "mod.detail.next": "Next mod",
 
-  "generators.hero.eyebrow": "MCreator",
   "generators.hero.title": "MCreator Generators.",
-  "generators.hero.sub": "Bring new loaders and Minecraft versions into your MCreator 2026.x workspace.",
   "generators.filter.label": "Filter by loader",
   "generators.count": "{count} generators",
   "generators.card.targets": "Targets Minecraft {versions}",
@@ -166,9 +162,7 @@
   "generator.detail.prev": "Previous generator",
   "generator.detail.next": "Next generator",
 
-  "mcreator.hero.eyebrow": "MCreator",
   "mcreator.hero.title": "MCreator Instances.",
-  "mcreator.hero.sub": "Things built in MCreator. When they are ready, they land here.",
   "mcreator.empty.title": "No instances yet.",
   "mcreator.empty.desc": "The first projects are being prepared.",
   "mcreator.empty.cta": "See the generators first →",

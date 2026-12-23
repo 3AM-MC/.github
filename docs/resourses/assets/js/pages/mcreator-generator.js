@@ -63,7 +63,7 @@
         '</div>'
       : '';
 
-    const coverPath = generator.cover || 'assets/img/generators/fabric.webp';
+    const coverPath = generator.cover || ('assets/img/generators/' + generator.id + '/cover.webp');
 
     const capabilities = [
       t('generator.detail.capability1', vars),

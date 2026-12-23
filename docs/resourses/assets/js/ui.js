@@ -148,6 +148,49 @@
     scanBrokenMedia();
   }
 
+  const heroSources = {
+    home: () => AM.data.getSite(),
+    mods: () => AM.data.getMods(),
+    mcreator: () => AM.data.getMcreatorProjects(),
+    generators: () => AM.data.getGenerators()
+  };
+
+  function setHeroBackground(hero, path) {
+    if (!hero) return Promise.resolve(false);
+    hero.classList.remove('has-hero-image');
+    hero.style.removeProperty('--hero-image');
+    if (!path || typeof path !== 'string') return Promise.resolve(false);
+    const url = AM.data.assetUrl(path);
+    if (!url) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      const probe = new Image();
+      probe.onload = () => {
+        if (!probe.naturalWidth) {
+          resolve(false);
+          return;
+        }
+        hero.style.setProperty('--hero-image', 'url("' + url.replace(/["\\]/g, '\\$&') + '")');
+        hero.classList.add('has-hero-image');
+        resolve(true);
+      };
+      probe.onerror = () => resolve(false);
+      probe.src = url;
+    });
+  }
+
+  function initHeroBackgrounds() {
+    const heroes = document.querySelectorAll('[data-hero]');
+    Array.prototype.forEach.call(heroes, (hero) => {
+      const source = heroSources[hero.getAttribute('data-hero')];
+      if (!source) return;
+      source()
+        .then((data) => setHeroBackground(hero, data && data.heroImage))
+        .catch((err) => {
+          console.info('[hero] Background data unavailable; keeping the dark gradient.', err);
+        });
+    });
+  }
+
   function initHeader() {
     const header = document.querySelector('[data-header]');
     if (!header) return null;
@@ -208,6 +251,7 @@
     watchBrokenMedia();
     setActiveNav(opts.activeNav || '');
     const header = initHeader();
+    initHeroBackgrounds();
     const run = async () => {
       if (typeof opts.init === 'function') {
         await opts.init();
@@ -232,6 +276,7 @@
     revealAll,
     notFoundView,
     setActiveNav,
+    setHeroBackground,
     boot
   };
 })();

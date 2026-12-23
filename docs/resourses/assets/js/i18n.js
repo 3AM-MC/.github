@@ -169,37 +169,188 @@
     return locale;
   }
 
+  const switchControllers = new WeakMap();
+  let switchSeq = 0;
+
+  function closeSwitchMenu(ctrl, restoreFocus) {
+    if (!ctrl || !ctrl.open) return;
+    ctrl.open = false;
+    if (ctrl.menu) ctrl.menu.hidden = true;
+    if (ctrl.trigger) {
+      ctrl.trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) ctrl.trigger.focus({ preventScroll: true });
+    }
+  }
+
+  function focusSwitchOption(ctrl, index) {
+    if (!ctrl.options.length) return;
+    const next = ((index % ctrl.options.length) + ctrl.options.length) % ctrl.options.length;
+    ctrl.activeIndex = next;
+    ctrl.options[next].focus();
+  }
+
+  function openSwitchMenu(ctrl) {
+    if (!ctrl.menu || !ctrl.trigger) return;
+    ctrl.open = true;
+    ctrl.menu.hidden = false;
+    ctrl.trigger.setAttribute('aria-expanded', 'true');
+    const selected = ctrl.options.findIndex(
+      (option) => option.getAttribute('aria-selected') === 'true'
+    );
+    focusSwitchOption(ctrl, selected >= 0 ? selected : 0);
+  }
+
+  function chooseSwitchLocale(container, ctrl, locale) {
+    closeSwitchMenu(ctrl, false);
+    setLocale(locale).then(() => {
+      const fresh = switchControllers.get(container);
+      if (fresh && fresh.trigger) fresh.trigger.focus({ preventScroll: true });
+    });
+  }
+
+  function getSwitchController(container) {
+    let ctrl = switchControllers.get(container);
+    if (ctrl) return ctrl;
+    ctrl = { open: false, trigger: null, menu: null, options: [], activeIndex: -1 };
+    switchControllers.set(container, ctrl);
+
+    container.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-lang-trigger]');
+      if (trigger && trigger === ctrl.trigger) {
+        if (ctrl.open) closeSwitchMenu(ctrl, false);
+        else openSwitchMenu(ctrl);
+        return;
+      }
+      const option = event.target.closest('[data-lang-option]');
+      if (option && ctrl.menu && ctrl.menu.contains(option)) {
+        chooseSwitchLocale(container, ctrl, option.getAttribute('data-lang-option'));
+      }
+    });
+
+    container.addEventListener('keydown', (event) => {
+      const key = event.key;
+      if (event.target === ctrl.trigger) {
+        if (key === 'ArrowDown' || key === 'ArrowUp') {
+          event.preventDefault();
+          if (!ctrl.open) openSwitchMenu(ctrl);
+          else focusSwitchOption(ctrl, ctrl.activeIndex + (key === 'ArrowDown' ? 1 : -1));
+        } else if (key === 'Escape' && ctrl.open) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeSwitchMenu(ctrl, true);
+        }
+        return;
+      }
+      const index = ctrl.options.indexOf(event.target);
+      if (index === -1) return;
+      if (key === 'ArrowDown') {
+        event.preventDefault();
+        focusSwitchOption(ctrl, index + 1);
+      } else if (key === 'ArrowUp') {
+        event.preventDefault();
+        focusSwitchOption(ctrl, index - 1);
+      } else if (key === 'Home') {
+        event.preventDefault();
+        focusSwitchOption(ctrl, 0);
+      } else if (key === 'End') {
+        event.preventDefault();
+        focusSwitchOption(ctrl, ctrl.options.length - 1);
+      } else if (key === 'Enter' || key === ' ') {
+        event.preventDefault();
+        chooseSwitchLocale(container, ctrl, ctrl.options[index].getAttribute('data-lang-option'));
+      } else if (key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeSwitchMenu(ctrl, true);
+      } else if (key === 'Tab') {
+        closeSwitchMenu(ctrl, false);
+      }
+    });
+
+    container.addEventListener('focusout', (event) => {
+      if (!ctrl.open) return;
+      const next = event.relatedTarget;
+      if (next && !container.contains(next)) closeSwitchMenu(ctrl, false);
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (ctrl.open && !container.contains(event.target)) closeSwitchMenu(ctrl, false);
+    });
+    return ctrl;
+  }
+
   function renderSwitches() {
     document.querySelectorAll('[data-lang-switch]').forEach((container) => {
-      let select = container.querySelector('select[data-lang-select]');
-      if (!select) {
-        select = document.createElement('select');
-        select.className = 'lang-switch__select';
-        select.setAttribute('data-lang-select', '');
-        container.appendChild(select);
+      const ctrl = getSwitchController(container);
+      const menuId = 'lang-menu-' + (++switchSeq);
 
-        if (container.dataset.bound !== '1') {
-          container.dataset.bound = '1';
-          container.addEventListener('change', (event) => {
-            const target = event.target.closest('[data-lang-select]');
-            if (!target) return;
-            const requested = target.value;
-            setLocale(requested).then((actual) => {
-              if (target.value !== actual) target.value = actual;
-            });
-          });
-        }
-      }
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'lang-switch__trigger';
+      trigger.setAttribute('data-lang-trigger', '');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', menuId);
+      trigger.setAttribute('aria-label', t('lang.label'));
 
-      select.setAttribute('aria-label', t('lang.label'));
+      const value = document.createElement('span');
+      value.className = 'lang-switch__value';
+      value.setAttribute('data-lang-value', '');
+      value.textContent = languageLabel(current);
+      const chevron = document.createElement('span');
+      chevron.className = 'lang-switch__chevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      trigger.appendChild(value);
+      trigger.appendChild(chevron);
+
+      const menu = document.createElement('ul');
+      menu.className = 'lang-switch__menu';
+      menu.id = menuId;
+      menu.setAttribute('data-lang-menu', '');
+      menu.setAttribute('role', 'listbox');
+      menu.setAttribute('aria-label', t('lang.label'));
+      menu.hidden = true;
+
       const options = supported.map((locale) => {
-        const option = document.createElement('option');
-        option.value = locale;
-        option.textContent = languageLabel(locale);
+        const option = document.createElement('li');
+        option.className = 'lang-switch__option';
+        option.setAttribute('role', 'option');
+        option.setAttribute('data-lang-option', locale);
+        option.setAttribute('aria-selected', locale === current ? 'true' : 'false');
+        option.tabIndex = -1;
+
+        const text = document.createElement('span');
+        text.className = 'lang-switch__option-label';
+        text.textContent = languageLabel(locale);
+
+        const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        check.setAttribute('class', 'lang-switch__check');
+        check.setAttribute('viewBox', '0 0 16 16');
+        check.setAttribute('width', '14');
+        check.setAttribute('height', '14');
+        check.setAttribute('aria-hidden', 'true');
+        check.setAttribute('focusable', 'false');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M3.2 8.4l3 3 6.6-7');
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '2');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        check.appendChild(path);
+
+        option.appendChild(text);
+        option.appendChild(check);
+        menu.appendChild(option);
         return option;
       });
-      select.replaceChildren.apply(select, options);
-      select.value = current;
+
+      ctrl.trigger = trigger;
+      ctrl.menu = menu;
+      ctrl.options = options;
+      ctrl.activeIndex = -1;
+      ctrl.open = false;
+      container.replaceChildren(trigger, menu);
     });
   }
 

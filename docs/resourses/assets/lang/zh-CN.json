@@ -72,9 +72,7 @@
   "showcase.event.update": "已更新",
   "showcase.event.updateWithVersion": "更新 · {version}",
 
-  "mods.hero.eyebrow": "MC 模组",
   "mods.hero.title": "模组。",
-  "mods.hero.sub": "让挖矿不再只是挖矿。",
   "mods.filter.label": "按加载器筛选",
   "mods.count": "{count} 个模组",
   "mods.snapshotNote": "Modrinth 数据为 {date} 的静态快照。",
@@ -113,9 +111,7 @@
   "mod.detail.prev": "上一个模组",
   "mod.detail.next": "下一个模组",
 
-  "generators.hero.eyebrow": "MCreator",
   "generators.hero.title": "MCreator 生成器。",
-  "generators.hero.sub": "把新的加载器和版本，装进你的 MCreator 2026.x 工作区。",
   "generators.filter.label": "按加载器筛选",
   "generators.count": "{count} 个生成器",
   "generators.card.targets": "目标 Minecraft {versions}",
@@ -166,9 +162,7 @@
   "generator.detail.prev": "上一个生成器",
   "generator.detail.next": "下一个生成器",
 
-  "mcreator.hero.eyebrow": "MCreator",
   "mcreator.hero.title": "MCreator 实例。",
-  "mcreator.hero.sub": "在 MCreator 里搭出来的东西，做完了就放这儿。",
   "mcreator.empty.title": "还没有实例。",
   "mcreator.empty.desc": "第一批项目正在准备中。",
   "mcreator.empty.cta": "先看看生成器 →",

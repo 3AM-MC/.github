@@ -1,0 +1,11 @@
+{
+  "name": "3AM",
+  "taglineKey": "meta.home.title",
+  "languages": ["en-US", "zh-CN"],
+  "defaultLanguage": "en-US",
+  "fallbackLanguage": "en-US",
+  "links": {
+    "github": "https://github.com/3AM-MC",
+    "modrinth": "https://modrinth.com/organization/3am"
+  }
+}

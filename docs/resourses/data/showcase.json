@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "home-top",
+      "kind": "mod",
+      "workId": "croparium",
+      "event": "featured",
+      "version": "",
+      "tone": "light",
+      "image": "",
+      "i18n": "showcase.home-top"
+    },
+    {
+      "id": "home-bottom",
+      "kind": "generator",
+      "workId": "fabric-26.3-generator",
+      "event": "featured",
+      "version": "",
+      "tone": "dark",
+      "image": "",
+      "i18n": "showcase.home-bottom"
+    }
+  ]
+}

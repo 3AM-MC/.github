@@ -1,0 +1,137 @@
+{
+  "updatedAt": "2026-12-23",
+  "items": [
+    {
+      "id": "fabric-26.3-generator",
+      "i18n": "generator.fabric-26.3",
+      "loader": "fabric",
+      "mcVersions": ["26.3"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-26.3-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": true,
+      "order": 10
+    },
+    {
+      "id": "fabric-26.4.1-generator",
+      "i18n": "generator.fabric-26.4.1",
+      "loader": "fabric",
+      "mcVersions": ["26.4.1"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-26.4.1-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": true,
+      "order": 20
+    },
+    {
+      "id": "forge-26.3-generator",
+      "i18n": "generator.forge-26.3",
+      "loader": "forge",
+      "mcVersions": ["26.3"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Forge-26.3-Generator",
+      "cover": "assets/img/generators/forge.webp",
+      "featured": true,
+      "order": 30
+    },
+    {
+      "id": "fabric-1.21.8-generator",
+      "i18n": "generator.fabric-1.21.8",
+      "loader": "fabric",
+      "mcVersions": ["1.21.8"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-1.21.8-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": true,
+      "order": 40
+    },
+    {
+      "id": "fabric-1.21.11-generator",
+      "i18n": "generator.fabric-1.21.11",
+      "loader": "fabric",
+      "mcVersions": ["1.21.11"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-1.21.11-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": false,
+      "order": 50
+    },
+    {
+      "id": "fabric-1.21.1-generator",
+      "i18n": "generator.fabric-1.21.1",
+      "loader": "fabric",
+      "mcVersions": ["1.21.1"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-1.21.1-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": false,
+      "order": 60
+    },
+    {
+      "id": "fabric-26.1.2-generator",
+      "i18n": "generator.fabric-26.1.2",
+      "loader": "fabric",
+      "mcVersions": ["26.1.2"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-26.1.2-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": false,
+      "order": 70
+    },
+    {
+      "id": "fabric-26.2-generator",
+      "i18n": "generator.fabric-26.2",
+      "loader": "fabric",
+      "mcVersions": ["26.2"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-26.2-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": false,
+      "order": 80
+    },
+    {
+      "id": "fabric-1.20.1-generator",
+      "i18n": "generator.fabric-1.20.1",
+      "loader": "fabric",
+      "mcVersions": ["1.20.1"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Fabric-1.20.1-Generator",
+      "cover": "assets/img/generators/fabric.webp",
+      "featured": false,
+      "order": 90
+    },
+    {
+      "id": "forge-1.21.1-generator",
+      "i18n": "generator.forge-1.21.1",
+      "loader": "forge",
+      "mcVersions": ["1.21.1"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Forge-1.21.1-Generator",
+      "cover": "assets/img/generators/forge.webp",
+      "featured": false,
+      "order": 100
+    },
+    {
+      "id": "forge-1.20.4-generator",
+      "i18n": "generator.forge-1.20.4",
+      "loader": "forge",
+      "mcVersions": ["1.20.4"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Forge-1.20.4-Generator",
+      "cover": "assets/img/generators/forge.webp",
+      "featured": false,
+      "order": 110
+    },
+    {
+      "id": "forge-1.12.2-generator",
+      "i18n": "generator.forge-1.12.2",
+      "loader": "forge",
+      "mcVersions": ["1.12.2"],
+      "mcreatorVersions": [],
+      "repo": "https://github.com/3AM-MC/Forge-1.12.2-Generator",
+      "cover": "assets/img/generators/forge.webp",
+      "featured": false,
+      "order": 120
+    }
+  ]
+}

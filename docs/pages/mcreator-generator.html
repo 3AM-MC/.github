@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCreator Generator · 3AM</title>
+  <meta name="description" content="Versions, source and install notes for a 3AM MCreator generator.">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="../resourses/assets/css/tokens.css">
+  <link rel="stylesheet" href="../resourses/assets/css/base.css">
+  <link rel="stylesheet" href="../resourses/assets/css/layout.css">
+  <link rel="stylesheet" href="../resourses/assets/css/components.css">
+  <script src="../resourses/assets/js/fallback.js" defer></script>
+  <script src="../resourses/assets/js/i18n.js" defer></script>
+  <script src="../resourses/assets/js/data.js" defer></script>
+  <script src="../resourses/assets/js/ui.js" defer></script>
+  <script src="../resourses/assets/js/pages/mcreator-generator.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipToMain">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container container--wide">
+      <nav class="nav" data-i18n-attr="aria-label:nav.primary" aria-label="Primary navigation">
+        <a class="brand" href="../index.html" data-i18n-attr="aria-label:nav.brandHome" aria-label="3AM home">3AM</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-panel" data-nav-toggle data-i18n-attr="aria-label:nav.openMenu" aria-label="Open menu">
+          <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="nav-panel" id="site-nav-panel">
+          <ul class="nav-links">
+            <li><a href="mods.html" data-nav="mods" data-i18n="nav.mods">Mods</a></li>
+            <li><a href="mcreator.html" data-nav="mcreator" data-i18n="nav.mcreator">MCreator</a></li>
+            <li><a href="mcreator-generators.html" data-nav="generators" data-i18n="nav.generators">MCreator Generators</a></li>
+          </ul>
+          <div class="lang-switch" data-lang-switch></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="generator-root">
+      <div class="detail-loading"><p data-i18n="common.loading">Loading…</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-logo" href="../index.html" data-i18n-attr="aria-label:nav.brandHome" aria-label="3AM home">3AM</a>
+          <p class="footer-tagline" data-i18n="footer.tagline">Mods, generators, and experiments from the 3AM workshop.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading" data-i18n="footer.explore">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="mods.html" data-i18n="nav.mods">Mods</a></li>
+            <li><a href="mcreator.html" data-i18n="nav.mcreator">MCreator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading" data-i18n="footer.community">Community</h2>
+          <ul class="footer-list">
+            <li><a href="mcreator-generators.html" data-i18n="nav.generators">MCreator Generators</a></li>
+            <li><a href="https://github.com/3AM-MC" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://modrinth.com/organization/3am" target="_blank" rel="noopener noreferrer">Modrinth ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading" data-i18n="footer.language">Language</h2>
+          <div class="lang-switch" data-lang-switch></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 3AM. All rights reserved.</p>
+        <p data-i18n="footer.madeBy">Built by Qa and Lin Ling.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
